@@ -36,7 +36,7 @@ st.markdown(
                 transform: scale(1.03) translate3d(0px, 0px, 0px);
             }}
             50% {{
-                transform: scale(1.08) translate3d(-1.5%, -1%, 0px);
+                transform: scale(1.07) translate3d(-1.2%, -0.8%, 0px);
             }}
             100% {{
                 transform: scale(1.03) translate3d(0px, 0px, 0px);
@@ -56,7 +56,7 @@ st.markdown(
             background-image: {bg_layer};
             background-size: cover;
             background-position: center;
-            filter: blur(1.5px) brightness(0.45) saturate(0.95);
+            filter: blur(1.2px) brightness(0.46) saturate(0.95);
             animation: clinicDrift 18s ease-in-out infinite;
             pointer-events: none;
             z-index: 0;
@@ -68,9 +68,9 @@ st.markdown(
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(7, 17, 26, 0.52) 0%,
-                rgba(7, 17, 26, 0.70) 55%,
-                rgba(7, 17, 26, 0.84) 100%
+                rgba(7, 17, 26, 0.50) 0%,
+                rgba(7, 17, 26, 0.68) 55%,
+                rgba(7, 17, 26, 0.82) 100%
             );
             pointer-events: none;
             z-index: 0;
@@ -83,20 +83,25 @@ st.markdown(
         .block-container {{
             position: relative;
             z-index: 1;
-            padding-top: 2.2rem;
+            padding-top: 2rem;
             padding-bottom: 2.5rem;
-            max-width: 1100px;
+            max-width: 1120px;
+        }}
+
+        h1 {{
+            font-size: 2.15rem !important;
+            line-height: 1.2 !important;
         }}
 
         [data-testid="stMetric"] {{
-            background: rgba(10, 22, 34, 0.78);
+            background: rgba(10, 22, 34, 0.80);
             border: 1px solid rgba(94, 234, 212, 0.22);
-            padding: 0.85rem 1rem;
+            padding: 0.8rem 1rem;
             border-radius: 12px;
         }}
 
         [data-testid="stMetricValue"] {{
-            font-size: 1.45rem;
+            font-size: 1.15rem !important;
             font-weight: 700;
             color: #f0fdfa;
         }}
