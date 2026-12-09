@@ -1,3 +1,5 @@
+import base64
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -11,87 +13,93 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+
+def get_base64_image(image_path: str):
+  path = Path(image_path)
+  if path.exists():
+    return base64.b64encode(path.read_bytes()).decode("utf-8")
+  return None
+
+
+bg_b64 = get_base64_image("clinic_bg.jpg")
+bg_layer = (
+    f'url("data:image/jpeg;base64,{bg_b64}")'
+    if bg_b64
+    else "linear-gradient(135deg, #07111a 0%, #0f293a 100%)"
+)
+
 st.markdown(
-    """
+    f"""
     <style>
-        @keyframes clinicPulse {
-            0% {
-                background-position: 0% 50%, 0% 0%;
-                opacity: 0.88;
-            }
-            50% {
-                background-position: 100% 50%, 24px 24px;
-                opacity: 1;
-            }
-            100% {
-                background-position: 0% 50%, 0% 0%;
-                opacity: 0.88;
-            }
-        }
+        @keyframes clinicDrift {{
+            0% {{
+                transform: scale(1.03) translate3d(0px, 0px, 0px);
+            }}
+            50% {{
+                transform: scale(1.08) translate3d(-1.5%, -1%, 0px);
+            }}
+            100% {{
+                transform: scale(1.03) translate3d(0px, 0px, 0px);
+            }}
+        }}
 
-        @keyframes subtleScanLine {
-            0% {
-                transform: translateY(-100%);
-            }
-            100% {
-                transform: translateY(100vh);
-            }
-        }
-
-        [data-testid="stAppViewContainer"] {
+        [data-testid="stAppViewContainer"] {{
+            position: relative;
             background-color: #07111a;
-            background-image:
-                radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.16), transparent 42%),
-                radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 45%),
-                linear-gradient(160deg, rgba(8, 20, 32, 0.96) 0%, rgba(11, 29, 43, 0.94) 55%, rgba(7, 17, 26, 0.98) 100%),
-                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-            background-size: auto, auto, auto, 32px 32px, 32px 32px;
-            animation: clinicPulse 12s ease-in-out infinite;
-        }
+            overflow-x: hidden;
+        }}
 
-        [data-testid="stAppViewContainer"]::before {
+        [data-testid="stAppViewContainer"]::before {{
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 90px;
+            inset: -20px;
+            background-image: {bg_layer};
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px) brightness(0.42) saturate(0.9);
+            animation: clinicDrift 18s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }}
+
+        [data-testid="stAppViewContainer"]::after {{
+            content: "";
+            position: fixed;
+            inset: 0;
             background: linear-gradient(
-                to bottom,
-                rgba(45, 212, 191, 0),
-                rgba(45, 212, 191, 0.05),
-                rgba(45, 212, 191, 0)
+                180deg,
+                rgba(7, 17, 26, 0.55) 0%,
+                rgba(7, 17, 26, 0.72) 55%,
+                rgba(7, 17, 26, 0.85) 100%
             );
             pointer-events: none;
             z-index: 0;
-            animation: subtleScanLine 9s linear infinite;
-        }
+        }}
 
-        [data-testid="stHeader"] {
+        [data-testid="stHeader"] {{
             background: transparent;
-        }
+        }}
 
-        .block-container {
+        .block-container {{
             position: relative;
             z-index: 1;
             padding-top: 2.2rem;
             padding-bottom: 2.5rem;
             max-width: 1100px;
-        }
+        }}
 
-        [data-testid="stMetric"] {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(94, 234, 212, 0.16);
+        [data-testid="stMetric"] {{
+            background: rgba(10, 22, 34, 0.78);
+            border: 1px solid rgba(94, 234, 212, 0.22);
             padding: 0.85rem 1rem;
             border-radius: 12px;
-        }
+        }}
 
-        [data-testid="stMetricValue"] {
+        [data-testid="stMetricValue"] {{
             font-size: 1.45rem;
             font-weight: 700;
             color: #f0fdfa;
-        }
+        }}
     </style>
     """,
     unsafe_allow_html=True,
